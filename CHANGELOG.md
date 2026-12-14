@@ -1,5 +1,14 @@
 # Changelog
 
+## [v2.0.0](https://github.com/DanielMaly/opencode-multireview-plugin/compare/v1.0.1...v2.0.0) (2026-10-14)
+
+- Port to OpenCode V2 plugin API [`#28`](https://github.com/DanielMaly/opencode-multireview-plugin/pull/28)
+- Remove optional skill postinstall [`#26`](https://github.com/DanielMaly/opencode-multireview-plugin/pull/26)
+- Allow MMAR tools to target explicit worktrees [`#25`](https://github.com/DanielMaly/opencode-multireview-plugin/pull/25)
+- Release v2.0.0 [`c9a7143`](https://github.com/DanielMaly/opencode-multireview-plugin/commit/c9a714317a828e18efd76fc918ea2eae58b45433)
+- Document local CLI usage [`7aa4640`](https://github.com/DanielMaly/opencode-multireview-plugin/commit/7aa4640b181e7b9e54edb1859ab6e56f585a1764)
+- Document nested MMAR configuration [`418220d`](https://github.com/DanielMaly/opencode-multireview-plugin/commit/418220dfcd132930258e8fa0835a52e3571b6c50)
+
 ## [v1.0.1](https://github.com/DanielMaly/opencode-multireview-plugin/compare/v1.0.0...v1.0.1) (2026-08-19)
 
 - Allow explicit worktrees for MMAR tools [`a682bd4`](https://github.com/DanielMaly/opencode-multireview-plugin/commit/a682bd44a4ea708fa891ff59e2899f91251da930)
