@@ -69,6 +69,14 @@ Present the orchestrator's review ID, round ID, runtime status, findings, ignore
 
 Ask the user any returned clarification questions. For a clarification round, reuse the same scope and orchestrator session.
 
+### Discretionary findings and loop convergence
+
+An outstanding discretionary finding is one whose **effective disposition is `valid`** and whose title starts with `[Discretion required]`. These are factually established, non-critical tradeoffs where likelihood/impact versus remediation cost is borderline. Findings whose effective disposition is `ignored` (even if their original title starts with `[Discretion required]`) remain reportable with their reasons, but are not remediation candidates or pending decisions.
+
+- Do **not** blindly auto-fix outstanding `[Discretion required]` findings in an automated fix loop. An implementing agent may fix one within its existing implementation authority if the fix is clean and low-risk, or leave it valid and surface it to the user for a decision.
+- Never call `mmar_set_finding_disposition` without an explicit user request; persisted dismissals require user authorization.
+- When running MMAR in a fix-and-recheck loop, stop automated remediation once no independently actionable ordinary valid findings remain and any outstanding `[Discretion required]` findings have been considered or surfaced. Continue to report all remaining `[Discretion required]` findings, unresolved uncertainties, and failed lanes — stopping automation does not imply a clean or complete review.
+
 If the orchestrator reports an active lock, show the review ID and acquisition time. Do not start another review or bypass the lock.
 
 If orchestration fails after a review begins, report the review and round IDs. Inspect the lock and ask the user before running:
