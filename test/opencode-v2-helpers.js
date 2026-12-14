@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process"
-import { mkdirSync } from "node:fs"
+import { existsSync, mkdirSync, realpathSync } from "node:fs"
 import { createServer } from "node:net"
 import { join } from "node:path"
 
@@ -108,6 +108,16 @@ export async function getJson(port, path) {
   if (!response.ok) throw new Error(`${path} returned HTTP ${response.status}: ${text}`)
   const value = JSON.parse(text)
   return Array.isArray(value) ? value : value.data ?? value
+}
+
+export function matchesLocalPlugin(pluginDirectory) {
+  const canonicalDirectory = realpathSync(pluginDirectory)
+  const canonicalEntry = realpathSync(join(pluginDirectory, "server.js"))
+  return ({ source }) => {
+    if (source?.type !== "local" || typeof source.path !== "string") return false
+    const canonicalSource = existsSync(source.path) ? realpathSync(source.path) : source.path
+    return canonicalSource === canonicalDirectory || canonicalSource === canonicalEntry
+  }
 }
 
 export async function waitForPlugin(port, path, matches, output, timeoutMs = 45_000) {
