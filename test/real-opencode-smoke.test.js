@@ -11,12 +11,11 @@ import { createMmarTools } from "../dist/tools.js"
 import { ReviewLifecycleHooks } from "../dist/lifecycleHooks.js"
 import { PersistentReviewLifecycle } from "../dist/storage/lifecycle.js"
 import { laneRegistry } from "../dist/lanes.js"
-import { apiHeaders, getJson, isolatedEnvironment, resolveOpenCodeV2, startOpenCodeServer, stopOpenCodeServer, waitForPlugin } from "./opencode-v2-helpers.js"
+import { apiHeaders, getJson, isolatedEnvironment, matchesLocalPlugin, resolveOpenCodeV2, startOpenCodeServer, stopOpenCodeServer, waitForPlugin } from "./opencode-v2-helpers.js"
 
 const resolved = resolveOpenCodeV2()
 const agentNames = ["mmar_orchestrator", ...laneRegistry.map(({ specialistAgent }) => specialistAgent)]
 const repositoryRoot = realpathSync(fileURLToPath(new URL("..", import.meta.url)))
-const pluginEntry = join(repositoryRoot, "server.js")
 const bundledAgentIds = ["mmar_orchestrator", "mmar_correctness", "mmar_codestyle", "mmar_testing", "mmar_intent"]
 const utilityAgentIds = ["title", "compaction", "summary"]
 
@@ -162,7 +161,7 @@ async function runHookSession({ project, fixture, agent, scenario, targetFile })
     const started = await startOpenCodeServer(resolved.bin, project, env)
     server = started.child
     const hostDirectory = realpathSync(project)
-    await waitForPlugin(started.port, `/api/plugin?${location(hostDirectory)}`, ({ source }) => source.type === "local" && source.path === pluginEntry, started.output)
+    await waitForPlugin(started.port, `/api/plugin?${location(hostDirectory)}`, matchesLocalPlugin(repositoryRoot), started.output)
     const sessionResponse = await fetch(`http://127.0.0.1:${started.port}/api/session`, {
       method: "POST",
       headers: { ...apiHeaders(), "content-type": "application/json" },
@@ -225,7 +224,7 @@ test("real OpenCode V2 loads the local plugin and enforces MMAR lifecycle", { sk
     const projectConfig = configs.find(({ type, path }) => type === "document" && path.endsWith("opencode.json"))
     assert.ok(projectConfig)
     assert.ok(projectConfig.info.plugins.includes(repositoryRoot))
-    const localPlugin = await waitForPlugin(started.port, `/api/plugin?${location(hostDirectory)}`, ({ source }) => source.type === "local" && source.path === pluginEntry, started.output)
+    const localPlugin = await waitForPlugin(started.port, `/api/plugin?${location(hostDirectory)}`, matchesLocalPlugin(repositoryRoot), started.output)
     const serverAgents = await getJson(started.port, `/api/agent?${location(hostDirectory)}`)
     assert.deepEqual(localPlugin.state, { status: "active" }, JSON.stringify(localPlugin))
     console.log("MMAR real-host plugin status:", JSON.stringify(localPlugin))

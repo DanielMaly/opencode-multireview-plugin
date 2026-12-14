@@ -6,7 +6,7 @@ import { tmpdir } from "node:os"
 import test from "node:test"
 import { contentSha256, installSkill, provenancePathFor } from "../dist/installer.js"
 import { globalSkillPath, projectSkillPath, skillPath } from "../dist/paths.js"
-import { apiHeaders, getJson, isolatedEnvironment, resolveOpenCodeV2, startOpenCodeServer, stopOpenCodeServer, waitForPlugin } from "./opencode-v2-helpers.js"
+import { apiHeaders, getJson, isolatedEnvironment, matchesLocalPlugin, resolveOpenCodeV2, startOpenCodeServer, stopOpenCodeServer, waitForPlugin } from "./opencode-v2-helpers.js"
 
 const cli = new URL("../dist/cli.js", import.meta.url)
 
@@ -214,8 +214,7 @@ test("OpenCode discovers the installed MMAR skill and plugin agents in isolation
     const projectConfig = configs.find(({ type, path }) => type === "document" && path.endsWith("opencode.json"))
     assert.ok(projectConfig)
     assert.ok(projectConfig.info.plugins.includes(pluginDirectory))
-    const installedEntry = realpathSync(join(pluginDirectory, "server.js"))
-    const installedPlugin = await waitForPlugin(started.port, `/api/plugin?location[directory]=${encodeURIComponent(hostDirectory)}`, ({ source }) => source.type === "local" && source.path === installedEntry, started.output)
+    const installedPlugin = await waitForPlugin(started.port, `/api/plugin?location[directory]=${encodeURIComponent(hostDirectory)}`, matchesLocalPlugin(pluginDirectory), started.output)
     const serverAgents = await getJson(started.port, `/api/agent?location[directory]=${encodeURIComponent(hostDirectory)}`)
     assert.deepEqual(installedPlugin.state, { status: "active" }, JSON.stringify(installedPlugin))
 
