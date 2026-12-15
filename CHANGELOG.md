@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.1.0](https://github.com/DanielMaly/opencode-multireview-plugin/compare/v2.0.0...v2.1.0) (2026-12-14)
+
+- Match local plugin directory path in OpenCode V2 smoke tests [`#30`](https://github.com/DanielMaly/opencode-multireview-plugin/pull/30)
+- Calibrate MMAR prompts for higher signal and loop convergence [`#29`](https://github.com/DanielMaly/opencode-multireview-plugin/pull/29)
+- Release v2.1.0 [`ca91fed`](https://github.com/DanielMaly/opencode-multireview-plugin/commit/ca91fedcad26c6747ff5eed5cf26ee5d85fce170)
+
 ## [v2.0.0](https://github.com/DanielMaly/opencode-multireview-plugin/compare/v1.0.1...v2.0.0) (2026-10-14)
 
 - Port to OpenCode V2 plugin API [`#28`](https://github.com/DanielMaly/opencode-multireview-plugin/pull/28)
