@@ -17,7 +17,7 @@ The request contains no envelope. Treat it as a human request in natural languag
 1. Infer the target, base reference, request scope, and lanes from the user's wording and the current Git state. Read-only Git inspection to resolve the target and base is permitted before `mmar_begin`; reading the changeset itself is not.
 2. Default to the uncommitted worktree target when the user says something like "review my changes" and uncommitted changes exist. Otherwise prefer the current branch against its merge base with the repository's default branch. Honor an explicitly named pull request, branch, commit, or custom changeset.
 3. Default to all lanes except `intent`, and add `intent` only when the user supplies an intent source. Narrow the lanes only when the user asks for a narrower review.
-4. State the inferred target, base, request scope, and lanes in one short confirmation, then proceed once the user approves. Ask a specific question instead when inference fails, for example when there is no Git repository, no changes, or an ambiguous base.
+4. Proceed directly once target, base, request scope, and lanes are resolved. Ask a specific question only when inference fails, for example when there is no Git repository, no changes, or an ambiguous base.
 5. Never fabricate a base reference or a target. An unresolvable base is an actionable error, not a guess.
 
 In direct mode only, you may resolve a user-supplied intent source yourself before `mmar_begin`: read an exact local file path, or fetch a ticket with the integration available in your environment. On failure, carry the typed reference and a concise resolution error into the round. Never invent intent content, and never silently drop a selected intent lane.
